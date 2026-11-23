@@ -1,0 +1,92 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ---------- Entornos virtuales ----------
+venv/
+.venv/
+env/
+ENV/
+.env/
+
+# ---------- Variables de entorno y secretos ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+local_settings.py
+
+# ---------- Django ----------
+*.log
+logs/
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+
+# Archivos estáticos recolectados (collectstatic)
+staticfiles/
+static_root/
+/static/
+
+# Archivos subidos por usuarios
+media/
+
+# Caché y sesiones
+.cache/
+*.pot
+*.mo
+
+# ---------- Migraciones (descomenta SOLO si no quieres versionarlas; lo normal es subirlas) ----------
+# */migrations/*.py
+# */migrations/*.pyc
+# !*/migrations/__init__.py
+
+# ---------- Distribución / empaquetado ----------
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+wheels/
+
+# ---------- Tests y cobertura ----------
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+coverage.xml
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- Node / frontend (si usas Webpack, Tailwind, etc.) ----------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# ---------- IDEs y editores ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ---------- Sistema operativo ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---------- Docker ----------
+docker-compose.override.yml
