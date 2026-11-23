@@ -76,7 +76,7 @@ yarn-error.log*
 
 # ---------- IDEs y editores ----------
 .vscode/
-.idea/
+cristobalColon/.idea/
 *.swp
 *.swo
 *~
