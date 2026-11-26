@@ -17,6 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from misiones import views
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("listarUsuarios/", views.listar_usuarios, name="listar_usuarios"),
+    path("crearUsuario/", views.crear_usuario, name="crear_usuario"),
+    path("mostrarUsuario/<int:id>", views.mostrar_usuario_id, name="mostrar_usuario_id"),
+    path("actuUsuario/<int:id>", views.actualizar_usuario_id, name="actualizar_usuario_id"),
 ]
