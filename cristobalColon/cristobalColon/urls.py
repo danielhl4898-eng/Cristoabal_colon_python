@@ -26,4 +26,8 @@ urlpatterns = [
     path("mostrarUsuario/<int:id>", views.mostrar_usuario_id, name="mostrar_usuario_id"),
     path("actuUsuario/<int:id>", views.actualizar_usuario_id, name="actualizar_usuario_id"),
     path("elimUsuario/<int:id>", views.eliminar_usuario_id, name="eliminar_usuario_id"),
+    path("crearMision/", views.crear_mision, name="crear_mision"),
+    path("finalizarMision/<int:id>", views.finalizar_mision_en_vista, name="finalizar_mision"),
+    path("listarParticipantesMision/<int:id>", views.listar_participantes_mision, name="listar_participantes_mision"),
+    path("planetasDescubiertos/<int:id>", views.listar_planetas_descubiertos_capi, name="listar_planetas_descubiertos_capi"),
 ]
