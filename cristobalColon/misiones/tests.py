@@ -3,6 +3,7 @@ from django.test import TestCase
 
 from .models import Mision, Nave, Rol, Usuario
 from .services import asignar_mision, finalizar_mision
+from .factorias import crear_mision_de_prueba
 
 
 class ServiciosMisionTests(TestCase):
@@ -99,3 +100,26 @@ class ServiciosMisionTests(TestCase):
                     asignar_mision("Exploración", nave.pk, capitanes, tripulantes)
 
                 self.assertFalse(Mision.objects.filter(nave=nave).exists())
+
+    def test_rechaza_exoplanetas_en_una_mision_fallida(self):
+        mision = crear_mision_de_prueba("Orión", Nave.Tamano.PEQUENA, 90000000)
+
+        with self.assertRaisesMessage(ValidationError, "misión exitosa"):
+            finalizar_mision(mision.pk, False, ["Kepler-22b"])
+
+        mision.refresh_from_db()
+        self.assertEqual(mision.estado, Mision.Estado.EN_CURSO)
+        self.assertIsNone(mision.fecha_fin)
+        self.assertFalse(mision.exoplaneta_set.exists())
+
+    def test_no_permite_finalizar_una_mision_dos_veces(self):
+        mision = crear_mision_de_prueba("Orión", Nave.Tamano.PEQUENA, 90000000)
+        finalizar_mision(mision.pk, False)
+
+        with self.assertRaisesMessage(ValidationError, "ya ha finalizado"):
+            finalizar_mision(mision.pk, True, ["Kepler-22b"])
+
+        mision.refresh_from_db()
+        self.assertEqual(mision.estado, Mision.Estado.FRACASO)
+        self.assertIsNotNone(mision.fecha_fin)
+        self.assertFalse(mision.exoplaneta_set.exists())
