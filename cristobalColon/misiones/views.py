@@ -12,6 +12,8 @@ def listar_usuarios(request):
         return JsonResponse("METODO EQUIVOCADO CABRONAZO")
 
     usuarios = Usuario.objects.all().values()
+    if usuarios.count() == 0:
+        return JsonResponse("No hay usuarios", status = 404, safe = False)
     return JsonResponse(list(usuarios), safe=False)
 
 @csrf_exempt
@@ -58,3 +60,14 @@ def actualizar_usuario_id(request, id):
     except Exception as e:
         return JsonResponse({"error": str(e),"comprueba" : "datos del body"}, status = 500)
     return JsonResponse({"Mensaje" : "Usuario actualizado correctamente"}, status=200)
+
+@csrf_exempt
+def eliminar_usuario_id(request, id):
+    if request.method != "DELETE":
+        return JsonResponse("METODO EQUIVOCADO CABRONAZO")
+    try:
+        usuarioAEliminar = Usuario.objects.get(id=id)
+        usuarioAEliminar.delete()
+    except Usuario.DoesNotExist:
+        return JsonResponse({"Error":"Usuario no encontrado"}, status = 404)
+    return JsonResponse({"Mensaje": "Usuario eliminado correctamente"}, status=200)
