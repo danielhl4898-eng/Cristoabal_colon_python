@@ -39,7 +39,7 @@ class Mision(models.Model):
     nave = models.ForeignKey(Nave, on_delete=models.CASCADE)
     estado = models.CharField(choices=Estado.choices, max_length=10)
     fecha_inicio = models.DateTimeField()
-    fecha_fin = models.DateTimeField()
+    fecha_fin = models.DateTimeField(null=True, blank=True)
     def __str__(self):
         return self.nombre
 
