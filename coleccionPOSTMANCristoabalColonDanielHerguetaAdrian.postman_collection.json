@@ -1,0 +1,285 @@
+{
+  "info": {
+    "_postman_id": "b9e65c1a-7041-4e1c-bb47-a1b9f2791235",
+    "name": "coleccionCristoabalColonDanielHerguetaAdrian",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58207616",
+    "_collection_link": "https://go.postman.co/collection/58207616-b9e65c1a-7041-4e1c-bb47-a1b9f2791235?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CRUD usuarios",
+      "item": [
+        {
+          "name": "GetListarUsuarios",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/listarUsuarios/",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "listarUsuarios",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PostCrearUsuario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"dni\": \"12345678A\",\r\n    \"nombre\": \"Daniel\",\r\n    \"rol\": \"capitan\" //solo puede ser \"capitan\" o \"tripulante\", hay que tenerlo en cuenta\r\n}//solo puedes meter estos 3 campos, el resto están por defecto en false, hay que actualizarlos con la PATCH",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/crearUsuario/",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "crearUsuario",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getusuario/id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "//mete en la url el usuario que quieres mostrar",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/mostrarUsuario/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "mostrarUsuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PatchActualizarUsuarioId",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{//entra por la url la ID del usuairo que quieres actualizar\r\n    \"nombre\": \"soslasisisaas\",\r\n    \"rol\": \"tripulante\",\r\n    \"misiones_largas\": true, //o false\r\n    \"explorador_cortas_distancias\": true, //o false, de nuevo\r\n    \"conflictivo\": true, //(que malote) o false\r\n    \"cocinero\": true, //o false, cocinillas o no\r\n    \"mantenimiento\":true //o false, el mastermind de la mecanica\r\n} //Puedes elegir de todos estos los que quieras modificar, si no pones alguno, se actualizan SOLO los que has puesto",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/actuUsuario/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "actuUsuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteEliminarUsuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "//mete en la url el usuario que quieres eliminar",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/elimUsuario/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "elimUsuario",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Misiones",
+      "item": [
+        {
+          "name": "PostCrearMision",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nombre\": \"Exploración de Marte\",\r\n    \"nave_id\": 1,\r\n    \"capitanes\": [1],\r\n    \"tripulantes\": [2, 3, 4, 5]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/crearMision/",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "crearMision",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PostFinalizarMision",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"exito\": true,\r\n    \"exoplanetas\": [\r\n        \"Kepler-22b\",\r\n        \"Proxima Centauri b\"\r\n    ]\r\n    //si ha fracasado, envia esto:\r\n    /*\r\n    \"exito\":false,\r\n    \"exoplanetas\": []\r\n    */\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/finalizarMision/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "finalizarMision",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetParticipantesMision",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/listarParticipantesMision/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "listarParticipantesMision",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetPlanetasDescubiertosCapitan",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://127.0.0.1:8000/planetasDescubiertos/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "planetasDescubiertos",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
