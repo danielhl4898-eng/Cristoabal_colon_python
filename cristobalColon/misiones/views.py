@@ -12,7 +12,7 @@ from misiones.models import Usuario, Mision, Nave, Rol
 
 def listar_usuarios(request):
     if request.method != "GET":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO")
+        return JsonResponse("Método no permitido",safe=False)
 
     usuarios = Usuario.objects.all().values()
     if usuarios.count() == 0:
@@ -22,7 +22,7 @@ def listar_usuarios(request):
 @csrf_exempt
 def crear_usuario(request):
     if request.method != "POST":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO")
+        return JsonResponse("Método no permitido",safe=False)
     try:
         datos =json.loads(request.body)
         usuarioNuevo = Usuario.objects.create(
@@ -39,7 +39,7 @@ def crear_usuario(request):
 
 def mostrar_usuario_id(request, id):
     if request.method != "GET":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO")
+        return JsonResponse("Método no permitido",safe=False)
     try:
         usuario = Usuario.objects.get(id=id)
 
@@ -51,7 +51,7 @@ def mostrar_usuario_id(request, id):
 @csrf_exempt
 def actualizar_usuario_id(request, id):
     if request.method != "PATCH":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO")
+        return JsonResponse("Método no permitido",safe=False)
     try:
         usuario = Usuario.objects.get(id=id)
         datos =json.loads(request.body)
@@ -67,7 +67,7 @@ def actualizar_usuario_id(request, id):
 @csrf_exempt
 def eliminar_usuario_id(request, id):
     if request.method != "DELETE":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO")
+        return JsonResponse("Método no permitido",safe=False)
     try:
         usuarioAEliminar = Usuario.objects.get(id=id)
         usuarioAEliminar.delete()
@@ -78,7 +78,7 @@ def eliminar_usuario_id(request, id):
 @csrf_exempt
 def crear_mision(request):#En teoría da error hasta que haga merge de lo de adri, asi que de momento god (?)
     if request.method != "POST":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO",safe=False)
+        return JsonResponse("Método no permitido",safe=False)
     try:
         datos =json.loads(request.body)
 
@@ -97,7 +97,7 @@ def crear_mision(request):#En teoría da error hasta que haga merge de lo de adr
 @csrf_exempt
 def finalizar_mision_en_vista(request, id): #En teoría da error hasta que haga merge de lo de adri, asi que de momento god (?)
     if request.method != "POST":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO",safe=False)
+        return JsonResponse("Método no permitido",safe=False)
     try:
         datos = json.loads(request.body)
         exoplanetas = datos.get("exoplanetas", [])
@@ -110,7 +110,7 @@ def finalizar_mision_en_vista(request, id): #En teoría da error hasta que haga 
 
 def listar_participantes_mision(request, id):
     if request.method != "GET":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO",safe=False)
+        return JsonResponse("Método no permitido",safe=False)
     try:
         mision = Mision.objects.get(id=id)
         participaciones = mision.participaciones.all()
@@ -126,7 +126,7 @@ def listar_participantes_mision(request, id):
 
 def listar_planetas_descubiertos_capi(request, id):
     if request.method != "GET":
-        return JsonResponse("METODO EQUIVOCADO CABRONAZO",safe=False)
+        return JsonResponse("Método no permitido",safe=False)
     try:
         usuario = Usuario.objects.get(id=id)
 
