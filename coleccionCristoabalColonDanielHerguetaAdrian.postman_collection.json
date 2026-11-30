@@ -19,15 +19,15 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:8000/listarUsuarios/",
+              "raw": "http://192.168.100.8:8148/listarUsuarios/",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "listarUsuarios",
                 ""
@@ -51,15 +51,15 @@
               }
             },
             "url": {
-              "raw": "http://127.0.0.1:8000/crearUsuario/",
+              "raw": "http://192.168.100.8:8148/crearUsuario/",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "crearUsuario",
                 ""
@@ -83,15 +83,15 @@
               }
             },
             "url": {
-              "raw": "http://127.0.0.1:8000/mostrarUsuario/1",
+              "raw": "http://192.168.100.8:8148/mostrarUsuario/1",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "mostrarUsuario",
                 "1"
@@ -115,15 +115,15 @@
               }
             },
             "url": {
-              "raw": "http://127.0.0.1:8000/actuUsuario/1",
+              "raw": "http://192.168.100.8:8148/actuUsuario/1",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "actuUsuario",
                 "1"
@@ -147,15 +147,15 @@
               }
             },
             "url": {
-              "raw": "http://127.0.0.1:8000/elimUsuario/1",
+              "raw": "http://192.168.100.8:8148/elimUsuario/1",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "elimUsuario",
                 "1"
@@ -184,15 +184,15 @@
               }
             },
             "url": {
-              "raw": "http://127.0.0.1:8000/crearMision/",
+              "raw": "http://192.168.100.8:8148/crearMision/",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "crearMision",
                 ""
@@ -216,15 +216,15 @@
               }
             },
             "url": {
-              "raw": "http://127.0.0.1:8000/finalizarMision/1",
+              "raw": "http://192.168.100.8:8148/finalizarMision/1",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "finalizarMision",
                 "1"
@@ -239,15 +239,15 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:8000/listarParticipantesMision/1",
+              "raw": "http://192.168.100.8:8148/listarParticipantesMision/1",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "listarParticipantesMision",
                 "1"
@@ -262,15 +262,15 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://127.0.0.1:8000/planetasDescubiertos/1",
+              "raw": "http://192.168.100.8:8148/planetasDescubiertos/1",
               "protocol": "http",
               "host": [
-                "127",
-                "0",
-                "0",
-                "1"
+                "192",
+                "168",
+                "100",
+                "8"
               ],
-              "port": "8000",
+              "port": "8148",
               "path": [
                 "planetasDescubiertos",
                 "1"
